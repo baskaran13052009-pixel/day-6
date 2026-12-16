@@ -1,0 +1,10 @@
+#include <stdio.h>
+
+int main() {
+    int arr[] = {10, 20, 30};
+    for (int i = 0; i < 3; i++) {
+        printf("Index notation arr[%d] = %d | Pointer notation *(arr + %d) = %d\n", 
+               i, arr[i], i, *(arr + i));
+    }
+    return 0;
+}
