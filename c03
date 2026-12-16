@@ -1,0 +1,17 @@
+#include <stdio.h>
+
+int main() {
+    int arr[] = {10, 20, 30, 40, 50};
+    int *ptr = arr;
+
+    printf("Initial value: %d\n", *ptr);
+    ptr++; // Increment
+    printf("After increment: %d\n", *ptr);
+    ptr--; // Decrement
+    printf("After decrement: %d\n", *ptr);
+    ptr = ptr + 3; // Addition
+    printf("After adding 3: %d\n", *ptr);
+    ptr = ptr - 2; // Subtraction
+    printf("After subtracting 2: %d\n", *ptr);
+    return 0;
+}
