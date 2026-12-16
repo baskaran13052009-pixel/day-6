@@ -1,0 +1,14 @@
+#include <stdio.h>
+
+int main() {
+    int arr[] = {25, 11, 7, 75, 56};
+    int n = 5, *ptr = arr;
+    int max = *ptr, min = *ptr;
+
+    for (int i = 1; i < n; i++) {
+        if (*(ptr + i) > max) max = *(ptr + i);
+        if (*(ptr + i) < min) min = *(ptr + i);
+    }
+    printf("Largest: %d, Smallest: %d\n", max, min);
+    return 0;
+}
