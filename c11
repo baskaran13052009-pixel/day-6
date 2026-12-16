@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+int main() {
+    char str[] = "Pointer";
+    char *start = str, *end = str, temp;
+
+    while (*end != '\0') end++;
+    end--; // Move back from null terminator
+
+    while (start < end) {
+        temp = *start;
+        *start = *end;
+        *end = temp;
+        start++;
+        end--;
+    }
+    printf("Reversed: %s\n", str);
+    return 0;
+}
