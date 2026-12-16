@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+int main() {
+    char str[] = "madam";
+    char *start = str, *end = str;
+    int isPalindrome = 1;
+
+    while (*end != '\0') end++;
+    end--;
+
+    while (start < end) {
+        if (*start != *end) {
+            isPalindrome = 0;
+            break;
+        }
+        start++;
+        end--;
+    }
+    printf(isPalindrome ? "Palindrome\n" : "Not a palindrome\n");
+    return 0;
+}
