@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Student {
+    int id;
+    char name[50];
+};
+
+int main() {
+    int n = 2;
+    struct Student *ptr = (struct Student *)malloc(n * sizeof(struct Student));
+
+    for (int i = 0; i < n; i++) {
+        printf("Enter ID and Name for student %d: ", i + 1);
+        scanf("%d %s", &(ptr + i)->id, (ptr + i)->name);
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf("Student %d: %d - %s\n", i + 1, (ptr + i)->id, (ptr + i)->name);
+    }
+    free(ptr);
+    return 0;
+}
