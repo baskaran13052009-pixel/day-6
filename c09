@@ -1,0 +1,14 @@
+#include <stdio.h>
+
+int main() {
+    char str[100], *ptr = str;
+    printf("Enter a string: ");
+    scanf("%[^\n]", ptr);
+
+    printf("Characters: ");
+    while (*ptr != '\0') {
+        printf("%c ", *ptr);
+        ptr++;
+    }
+    return 0;
+}
