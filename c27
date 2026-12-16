@@ -1,0 +1,16 @@
+#include <stdio.h>
+
+struct Student {
+    int m1, m2, m3;
+};
+
+void calculate(struct Student *s) {
+    int total = s->m1 + s->m2 + s->m3;
+    printf("Total: %d, Average: %.2f\n", total, total / 3.0);
+}
+
+int main() {
+    struct Student st = {80, 90, 85};
+    calculate(&st);
+    return 0;
+}
