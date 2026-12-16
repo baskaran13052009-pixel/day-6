@@ -1,0 +1,28 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int r = 2, c = 2;
+    int **a = (int **)malloc(r * sizeof(int *));
+    int **b = (int **)malloc(r * sizeof(int *));
+    for (int i = 0; i < r; i++) {
+        a[i] = (int *)malloc(c * sizeof(int));
+        b[i] = (int *)malloc(c * sizeof(int));
+    }
+
+    // Sample initialization
+    a[0][0]=1; a[0][1]=2; a[1][0]=3; a[1][1]=4;
+    b[0][0]=5; b[0][1]=6; b[1][0]=7; b[1][1]=8;
+
+    printf("Matrix Sum:\n");
+    for (int i = 0; i < r; i++) {
+        for (int j = 0; j < c; j++) {
+            printf("%d ", a[i][j] + b[i][j]);
+        }
+        printf("\n");
+    }
+
+    for (int i = 0; i < r; i++) { free(a[i]); free(b[i]); }
+    free(a); free(b);
+    return 0;
+}
