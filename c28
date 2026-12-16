@@ -1,0 +1,24 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct Employee {
+    int empId;
+    char name[50];
+    float salary;
+};
+
+int main() {
+    struct Employee *emp = (struct Employee *)malloc(sizeof(struct Employee));
+
+    emp->empId = 501;
+    strcpy(emp->name, "Priya");
+    emp->salary = 55000.0;
+
+    // Modifying salary via pointer
+    emp->salary += 5000.0;
+
+    printf("ID: %d, Name: %s, Updated Salary: %.2f\n", emp->empId, emp->name, emp->salary);
+    free(emp);
+    return 0;
+}
